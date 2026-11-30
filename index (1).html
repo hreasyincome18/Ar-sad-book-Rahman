@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#8a3b1f"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>আমার বই</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9dfcc;--paper:#fbf5e6;--ink:#2b2218;--mute:#7a6a55;--acc:#8a3b1f;--line:#cdbd9f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14110d;--paper:#201b14;--ink:#eadfc9;--mute:#a39478;--acc:#e0916b;--line:#4a3f2f}}
+:root[data-theme="dark"]{--bg:#14110d;--paper:#201b14;--ink:#eadfc9;--mute:#a39478;--acc:#e0916b;--line:#4a3f2f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif Bengali","Kalpurush","SolaimanLipi",Georgia,serif;overflow:hidden}
+#app{height:100%;display:flex;justify-content:center}
+.book{position:relative;width:100%;max-width:520px;height:100%;background:var(--paper);box-shadow:0 0 24px rgba(0,0,0,.25);overflow:hidden;touch-action:pan-y}
+.hd{position:absolute;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);margin:0 28px;z-index:3}
+.hd button{position:absolute;right:-6px;background:none;border:0;color:var(--mute);font-size:16px;padding:8px;opacity:.6}
+.ft{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute);z-index:3}
+.pg{position:absolute;inset:44px 0 34px 0;padding:22px 34px;overflow-y:auto;animation:in .3s ease}
+.pg.l{animation-name:inl}.pg.r{animation-name:inr}
+@keyframes inl{from{transform:translateX(60px);opacity:0}}
+@keyframes inr{from{transform:translateX(-60px);opacity:0}}
+.pg.cover{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.cover h1{font-size:40px;line-height:1.3;margin:0 0 18px;color:var(--acc);font-weight:800}
+.cover .au{font-size:20px;margin-top:6px}
+.ins{margin-top:26px;display:flex;flex-direction:column;gap:10px;align-items:center;font-size:14px}.ins p{margin:0;color:var(--mute)}.ib{display:inline-block;padding:11px 18px;border-radius:10px;background:var(--acc);color:#fff;border:0;font:inherit;text-decoration:none}.ib.g{background:var(--mute)}
+.cover .lg{max-width:120px;max-height:120px;margin-bottom:18px}
+.cover small{margin-top:40px;color:var(--mute)}
+h2{font-size:24px;color:var(--acc);text-align:center;margin:0 0 18px}
+.txt{white-space:pre-wrap;line-height:2;font-size:17px}
+.info div{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);line-height:1.6}
+.info b{min-width:90px;color:var(--acc)}
+.toc a{display:block;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.toc a span{float:right;color:var(--acc)}
+.toc a em{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:2px}
+.div{text-align:center;color:var(--acc);margin:28px 0 10px;display:flex;align-items:center;gap:10px}
+.div:before,.div:after{content:"";flex:1;height:1px;background:var(--line)}
+.co{position:absolute;width:38px;height:38px;color:var(--acc);opacity:.7;z-index:2;pointer-events:none}
+.co.a{top:4px;left:4px}.co.b{top:4px;right:4px;transform:scaleX(-1)}.co.c{bottom:4px;left:4px;transform:scaleY(-1)}.co.d{bottom:4px;right:4px;transform:scale(-1)}
+.adm{position:fixed;inset:0;background:var(--paper);z-index:10;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 60px;max-width:520px;margin:0 auto;font-size:15px}
+.adm h3{color:var(--acc);margin:22px 0 8px}
+.adm input,.adm textarea{width:100%;padding:10px;margin:4px 0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.adm textarea{min-height:110px}
+.btn{padding:10px 16px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:inherit;margin:4px 6px 4px 0}
+.btn.g{background:var(--mute)}.btn.r{background:#a02020}
+.it{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.it span{flex:1}
+.it button{padding:6px 10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+var KEY="boi_app_v1";
+var D={title:"আমার কবিতার বই",author:"লেখকের নাম",written:"২০২৫",published:"প্রথম সংস্করণ, ২০২৬",genre:"কবিতা ও গদ্য",about:"এই বইয়ে আমার মনের কিছু কথা, কবিতা আর ছোট লেখা সাজানো আছে।",preface:"প্রিয় পাঠক,\n\nএই বইয়ের প্রতিটি লাইন লেখা হয়েছে হৃদয়ের টানে। পড়ে ভালো লাগলে আমার লেখা সার্থক।\n\n— লেখক",tagline:"← পাতা উল্টাতে বামে টানুন",color:"",stories:[{id:1,title:"প্রথম কবিতা",summary:"ভোরের আলো নিয়ে একটি ছোট কবিতা",text:"ভোরের আলো জানালা ছুঁয়ে\nডাকে আমায় ঘুম ভাঙিয়ে।\n\n(এখানে আপনার লেখা বসবে)"},{id:2,title:"দ্বিতীয় লেখা",summary:"একটি ছোট গল্প",text:"একদিন এক ছোট্ট গ্রামে...\n\n(এখানে আপনার গল্প বসবে)"}]};
+var S=D,ref=null,PROMPT=null,APKOK=false,APK="boi.apk",IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();PROMPT=e;var b=document.getElementById("inst");if(b)b.style.display="inline-block"});
+window.addEventListener("appinstalled",function(){PROMPT=null;var b=document.getElementById("inst");if(b)b.style.display="none"});
+var firebaseConfig={apiKey:"AIzaSyCn85TTzKQEEDQ71JvXr04JSPZ-75VyWwU",authDomain:"ar-income-live.firebaseapp.com",databaseURL:"https://ar-income-live-default-rtdb.firebaseio.com",projectId:"ar-income-live",storageBucket:"ar-income-live.firebasestorage.app",messagingSenderId:"613213168136",appId:"1:613213168136:web:5da1e757f193094cfee7bd"};
+function applyColor(){document.documentElement.style.setProperty("--acc",S.color||"")}
+function load(j){try{var o=JSON.parse(j);if(o&&o.stories){S=o;applyColor();return true}}catch(e){}return false}
+function save(){if(!ref){alert("সংরক্ষণ করা যায়নি");return}var j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}ref.set({json:j}).catch(function(){alert("সংরক্ষণ ব্যর্থ। অ্যাডমিন হিসেবে লগইন আছে কিনা দেখুন")})}
+function boot(){
+ try{load(localStorage.getItem(KEY))}catch(e){}
+ render();
+ try{firebase.initializeApp(firebaseConfig);ref=firebase.database().ref("boi/main");
+  ref.on("value",function(sn){var v=sn.val();if(v&&v.json){load(v.json);try{localStorage.setItem(KEY,v.json)}catch(e){}}if(!document.querySelector(".adm"))render()});
+  }catch(e){}
+ try{fetch(APK,{method:"HEAD"}).then(function(x){if(x.ok){APKOK=true;if(!document.querySelector(".adm"))render()}}).catch(function(){})}catch(e){}
+ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+}
+function bn(n){return String(n).replace(/\d/g,function(d){return"০১২৩৪৫৬৭৮৯"[d]})}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var cur=0,dir="";
+var CO='<svg class="co @" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 37V12C3 7 7 3 12 3h25"/><path d="M9 37V18c0-5 4-9 9-9h19" opacity=".5"/><circle cx="14" cy="14" r="2.5" fill="currentColor"/></svg>';
+function pages(){var p=[{t:"cover"},{t:"info"},{t:"toc"},{t:"pre"}];S.stories.forEach(function(s){p.push({t:"s",s:s})});return p}
+function render(){
+ var P=pages();if(cur>=P.length)cur=P.length-1;if(cur<0)cur=0;var p=P[cur],h="";
+ if(p.t=="cover")h='<div class="pg cover '+dir+'">'+(S.logo?'<img class="lg" src="'+S.logo+'" alt="">':"")+'<h1>'+esc(S.title)+'</h1><div class="au">'+esc(S.author)+'</div><small>'+esc(S.tagline)+'</small><div class="ins">'+(IOS?'<p>iPhone-এ: নিচের শেয়ার বোতাম চেপে “Add to Home Screen” দিন</p>':'<button class="ib" id="inst">📲 অ্যাপ ইনস্টল করুন</button>')+(APKOK&&!IOS?'<a class="ib g" href="'+APK+'" download>⬇ APK ডাউনলোড (Android)</a>':'')+'</div></div>';
+ else if(p.t=="info"){var r=[["লেখক",S.author],["রচনাকাল",S.written],["প্রকাশ",S.published],["ধরন",S.genre],["পৃষ্ঠা",bn(P.length)+"টি"],["বিবরণ",S.about]];
+  h='<div class="pg info '+dir+'"><h2>বইয়ের তথ্য</h2>'+r.map(function(x){return"<div><b>"+x[0]+"</b><span>"+esc(x[1])+"</span></div>"}).join("")+"</div>"}
+ else if(p.t=="toc"){h='<div class="pg toc '+dir+'"><h2>সূচিপত্র</h2>'+[["বইয়ের তথ্য","বইয়ের পরিচয়",1],["সূচিপত্র","কোন পৃষ্ঠায় কী আছে",2],["ভূমিকা","লেখকের কথা",3]].concat(S.stories.map(function(s,i){return[s.title,s.summary,i+4]})).map(function(x){return'<a data-g="'+x[2]+'">'+esc(x[0])+"<span>"+bn(x[2]+1)+"</span><em>"+esc(x[1])+"</em></a>"}).join("")+"</div>"}
+ else if(p.t=="pre")h='<div class="pg '+dir+'"><h2>ভূমিকা</h2><div class="txt">'+esc(S.preface)+'</div><div class="div">❦</div></div>';
+ else h='<div class="pg '+dir+'"><h2>'+esc(p.s.title)+'</h2><div class="txt">'+esc(p.s.text)+'</div><div class="div">❦</div></div>';
+ document.getElementById("app").innerHTML='<div class="book" id="bk">'+(p.t=="cover"?"":'<div class="hd">'+(S.logo?'<img src="'+S.logo+'" alt="" style="height:20px;margin-right:6px">':"")+esc(S.title)+'</div><div class="ft">— '+bn(cur+1)+' —</div>')+["a","b","c","d"].map(function(c){return CO.replace("@",c)}).join("")+h+"</div>";
+  var ib=document.getElementById("inst");if(ib)ib.onclick=function(){if(PROMPT){PROMPT.prompt();PROMPT=null;ib.style.display="none"}else alert("ব্রাউজারের ওপরের ডানদিকের তিন-ডট মেনু (⋮) চাপুন, তারপর “Add to Home screen” বা “Install app” চাপুন")};
+ document.querySelectorAll("[data-g]").forEach(function(a){a.onclick=function(){go(+a.dataset.g-cur)}});
+}
+function go(n){var t=cur+n,L=pages().length;if(t<0||t>=L)return;dir=n>0?"l":"r";cur=t;render()}
+var x0=null;
+document.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+document.addEventListener("touchend",function(e){if(x0==null||document.querySelector(".adm"))return;var d=e.changedTouches[0].clientX-x0;x0=null;if(d<-50)go(1);else if(d>50)go(-1)});
+document.addEventListener("keydown",function(e){if(document.querySelector(".adm"))return;if(e.key=="ArrowLeft")go(1);if(e.key=="ArrowRight")go(-1)});
+boot();
+</script>
+</body>
+</html>
