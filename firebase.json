@@ -1,0 +1,6 @@
+{
+  "hosting": [
+    {"target": "reader", "public": "reader", "ignore": ["firebase.json", "**/.*"]},
+    {"target": "admin", "public": "admin", "ignore": ["firebase.json", "**/.*"]}
+  ]
+}

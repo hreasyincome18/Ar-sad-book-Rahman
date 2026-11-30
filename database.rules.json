@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "boi": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'এখানে_আপনার_ADMIN_UID_বসান'"
+    }
+  }
+}
