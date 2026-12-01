@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#8a3b1f"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="description" content="অনলাইনে পড়ুন কবিতা ও গল্পের বই। বিনামূল্যে পড়ুন, ফোনে অ্যাপ হিসেবে ইনস্টল করুন।">
+<meta property="og:title" content="আমার বই"><meta property="og:description" content="অনলাইনে পড়ুন কবিতা ও গল্পের বই।"><meta property="og:image" content="icons/icon-512.png"><meta property="og:type" content="book">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <title>আমার বই</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Noto+Serif+Bengali:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e9dfcc;--paper:#fbf5e6;--ink:#2b2218;--mute:#7a6a55;--acc:#8a3b1f;--line:#cdbd9f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14110d;--paper:#201b14;--ink:#eadfc9;--mute:#a39478;--acc:#e0916b;--line:#4a3f2f}}
@@ -26,6 +29,7 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family
 .cover h1{font-size:40px;line-height:1.3;margin:0 0 18px;color:var(--acc);font-weight:800}
 .cover .au{font-size:20px;margin-top:6px}
 .ins{margin-top:26px;display:flex;flex-direction:column;gap:10px;align-items:center;font-size:14px}.ins p{margin:0;color:var(--mute)}.ib{display:inline-block;padding:11px 18px;border-radius:10px;background:var(--acc);color:#fff;border:0;font:inherit;text-decoration:none}.ib.g{background:var(--mute)}
+.cover .lg{max-width:120px;max-height:120px;margin-bottom:18px}
 .cover small{margin-top:40px;color:var(--mute)}
 h2{font-size:24px;color:var(--acc);text-align:center;margin:0 0 18px}
 .txt{white-space:pre-wrap;line-height:2;font-size:17px}
@@ -47,21 +51,58 @@ h2{font-size:24px;color:var(--acc);text-align:center;margin:0 0 18px}
 .it{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
 .it span{flex:1}
 .it button{padding:6px 10px}
+.pg.cover{justify-content:flex-start}
+.ci{margin:auto;width:100%;display:flex;flex-direction:column;align-items:center}
+.cover h1{font-size:36px;margin:0 0 10px}
+.meta{font-size:14px;color:var(--mute);line-height:1.8;margin-top:14px}
+.ab{font-size:14px;line-height:1.8;margin:14px 0 0}
+.cover small{margin-top:16px}
+.by{text-align:center;color:var(--mute);font-size:16px;margin-top:6px}
+.toc a b{color:var(--acc);margin-right:4px}
+.txt{overflow-wrap:anywhere}
+.pg h2.st{font-size:25px;margin:30px 0 14px}.pg h2.st:first-child{margin-top:0}
+.div{margin:24px 0 8px;gap:8px}.div:before,.div:after{height:3px;border-radius:2px}
+.div:before{background:linear-gradient(to right,transparent,var(--acc))}.div:after{background:linear-gradient(to left,transparent,var(--acc))}
+.by{margin-top:4px;font-size:15px}
+.set{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;align-items:center;justify-content:center}
+.sb{background:var(--paper);color:var(--ink);padding:24px;border-radius:14px;width:85%;max-width:340px;display:flex;flex-direction:column;gap:14px;align-items:stretch;text-align:center}
+.sb h2{margin:0}
+.pg h2.st{font-size:24px;margin:20px 0 8px}.pg h2.st:first-child{margin-top:0}
+.pg .txt{line-height:1.8;font-size:17px}
+.div{margin:14px 0 4px}.by{margin-top:2px;font-size:14px}
+.cover .lg{max-width:150px;max-height:150px;margin:6px 0 14px}
+.hint{font-size:21px;font-weight:700;color:var(--acc);margin:24px 0 6px;line-height:1.5;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+.ins{margin-top:14px}
+h1,h2,.pg h2.st,.sb h2,.cover h1{font-family:"Galada","Noto Serif Bengali","Kalpurush",serif;font-weight:400}
+.cover h1{font-size:40px;line-height:1.35}
+.pg h2{font-size:28px}
+.pg h2.st{font-size:28px;margin:20px 0 8px}.pg h2.st:first-child{margin-top:0}
+.sb h2{font-size:26px}
+
+/* Added: compact story layout so 3–4 short stories can fit on one fixed page */
+.story-page{padding:12px 26px;overflow:hidden}
+.story-page h2.st{font-size:25px;line-height:1.25;margin:10px 0 4px}
+.story-page h2.st:first-child{margin-top:0}
+.story-page .txt{font-size:16px;line-height:1.5}
+.story-page .div{margin:7px 0 1px;gap:8px}
+.story-page .by{font-size:12px;margin-top:0}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<noscript><h1>বই পড়তে JavaScript চালু করুন</h1></noscript>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 var KEY="boi_app_v1";
 var D={title:"আমার কবিতার বই",author:"লেখকের নাম",written:"২০২৫",published:"প্রথম সংস্করণ, ২০২৬",genre:"কবিতা ও গদ্য",about:"এই বইয়ে আমার মনের কিছু কথা, কবিতা আর ছোট লেখা সাজানো আছে।",preface:"প্রিয় পাঠক,\n\nএই বইয়ের প্রতিটি লাইন লেখা হয়েছে হৃদয়ের টানে। পড়ে ভালো লাগলে আমার লেখা সার্থক।\n\n— লেখক",tagline:"← পাতা উল্টাতে বামে টানুন",color:"",stories:[{id:1,title:"প্রথম কবিতা",summary:"ভোরের আলো নিয়ে একটি ছোট কবিতা",text:"ভোরের আলো জানালা ছুঁয়ে\nডাকে আমায় ঘুম ভাঙিয়ে।\n\n(এখানে আপনার লেখা বসবে)"},{id:2,title:"দ্বিতীয় লেখা",summary:"একটি ছোট গল্প",text:"একদিন এক ছোট্ট গ্রামে...\n\n(এখানে আপনার গল্প বসবে)"}]};
-var S=D,ref=null,PROMPT=null,APK="boi.apk",IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+var S=D,ref=null,PROMPT=null,APKOK=false,APK="https://github.com/hreasyincome18/Ar-sad-book-Rahman/releases/download/v1/bio.apk",IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();PROMPT=e;var b=document.getElementById("inst");if(b)b.style.display="inline-block"});
 window.addEventListener("appinstalled",function(){PROMPT=null;var b=document.getElementById("inst");if(b)b.style.display="none"});
 var firebaseConfig={apiKey:"AIzaSyCn85TTzKQEEDQ71JvXr04JSPZ-75VyWwU",authDomain:"ar-income-live.firebaseapp.com",databaseURL:"https://ar-income-live-default-rtdb.firebaseio.com",projectId:"ar-income-live",storageBucket:"ar-income-live.firebasestorage.app",messagingSenderId:"613213168136",appId:"1:613213168136:web:5da1e757f193094cfee7bd"};
 function applyColor(){document.documentElement.style.setProperty("--acc",S.color||"")}
-function load(j){try{var o=JSON.parse(j);if(o&&o.stories){S=o;applyColor();return true}}catch(e){}return false}
+function load(j){try{var o=JSON.parse(j);if(o&&o.stories){S=o;VER++;applyColor();try{document.title=S.title+" — "+S.author}catch(e){}return true}}catch(e){}return false}
 function save(){if(!ref){alert("সংরক্ষণ করা যায়নি");return}var j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}ref.set({json:j}).catch(function(){alert("সংরক্ষণ ব্যর্থ। অ্যাডমিন হিসেবে লগইন আছে কিনা দেখুন")})}
 function boot(){
  try{load(localStorage.getItem(KEY))}catch(e){}
@@ -69,29 +110,78 @@ function boot(){
  try{firebase.initializeApp(firebaseConfig);ref=firebase.database().ref("boi/main");
   ref.on("value",function(sn){var v=sn.val();if(v&&v.json){load(v.json);try{localStorage.setItem(KEY,v.json)}catch(e){}}if(!document.querySelector(".adm"))render()});
   }catch(e){}
+ try{if(!/^https?:/.test(APK))fetch(APK,{method:"HEAD"}).then(function(x){if(x.ok){APKOK=true;if(!document.querySelector(".adm"))render()}}).catch(function(){})}catch(e){}
  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 }
 function bn(n){return String(n).replace(/\d/g,function(d){return"০১২৩৪৫৬৭৮৯"[d]})}
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var cur=0,dir="";
 var CO='<svg class="co @" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 37V12C3 7 7 3 12 3h25"/><path d="M9 37V18c0-5 4-9 9-9h19" opacity=".5"/><circle cx="14" cy="14" r="2.5" fill="currentColor"/></svg>';
-function pages(){var p=[{t:"cover"},{t:"info"},{t:"toc"},{t:"pre"}];S.stories.forEach(function(s){p.push({t:"s",s:s})});return p}
-function render(){
- var P=pages();if(cur>=P.length)cur=P.length-1;if(cur<0)cur=0;var p=P[cur],h="";
- if(p.t=="cover")h='<div class="pg cover '+dir+'"><h1>'+esc(S.title)+'</h1><div class="au">'+esc(S.author)+'</div><small>'+esc(S.tagline)+'</small><div class="ins">'+(IOS?'<p>iPhone-এ: নিচের শেয়ার বোতাম চেপে “Add to Home Screen” দিন</p>':'<button class="ib" id="inst" style="display:'+(PROMPT?'inline-block':'none')+'">📲 অ্যাপ ইনস্টল করুন</button>')+(APK&&!IOS?'<a class="ib g" href="'+APK+'" download>⬇ APK ডাউনলোড (Android)</a>':'')+'</div></div>';
- else if(p.t=="info"){var r=[["লেখক",S.author],["রচনাকাল",S.written],["প্রকাশ",S.published],["ধরন",S.genre],["পৃষ্ঠা",bn(P.length)+"টি"],["বিবরণ",S.about]];
-  h='<div class="pg info '+dir+'"><h2>বইয়ের তথ্য</h2>'+r.map(function(x){return"<div><b>"+x[0]+"</b><span>"+esc(x[1])+"</span></div>"}).join("")+"</div>"}
- else if(p.t=="toc"){h='<div class="pg toc '+dir+'"><h2>সূচিপত্র</h2>'+[["বইয়ের তথ্য","বইয়ের পরিচয়",1],["সূচিপত্র","কোন পৃষ্ঠায় কী আছে",2],["ভূমিকা","লেখকের কথা",3]].concat(S.stories.map(function(s,i){return[s.title,s.summary,i+4]})).map(function(x){return'<a data-g="'+x[2]+'">'+esc(x[0])+"<span>"+bn(x[2]+1)+"</span><em>"+esc(x[1])+"</em></a>"}).join("")+"</div>"}
- else if(p.t=="pre")h='<div class="pg '+dir+'"><h2>ভূমিকা</h2><div class="txt">'+esc(S.preface)+'</div><div class="div">❦</div></div>';
- else h='<div class="pg '+dir+'"><h2>'+esc(p.s.title)+'</h2><div class="txt">'+esc(p.s.text)+'</div><div class="div">❦</div></div>';
- document.getElementById("app").innerHTML='<div class="book" id="bk">'+(p.t=="cover"?"":'<div class="hd">'+esc(S.title)+'</div><div class="ft">— '+bn(cur+1)+' —</div>')+["a","b","c","d"].map(function(c){return CO.replace("@",c)}).join("")+h+"</div>";
-  var ib=document.getElementById("inst");if(ib)ib.onclick=function(){if(PROMPT){PROMPT.prompt();PROMPT=null;ib.style.display="none"}};
- document.querySelectorAll("[data-g]").forEach(function(a){a.onclick=function(){go(+a.dataset.g-cur)}});
+var WA="",VER=0,PG=null,PGK="";
+function ender(){return'<div class="div">❦</div><div class="by">— '+esc(S.author)+'</div>'}
+function dims(){var b=document.getElementById("bk");return[b?b.clientWidth:Math.min(520,innerWidth),(b?b.clientHeight:innerHeight)-78]}
+function keyOf(d){return d[0]+"x"+d[1]+"#"+VER}
+function getPG(){var d=dims(),k=keyOf(d);if(k!=PGK){PG=paginate(d[0],d[1]);PGK=k}return PG}
+function segHTML(sg){return(sg.head?'<h2 class="st">'+esc(sg.head)+"</h2>":"")+'<div class="txt">'+esc(sg.text)+"</div>"+(sg.end?ender():"")}
+function paginate(W,H){
+ var w=document.createElement("div");w.style.cssText="position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none;width:"+W+"px";document.body.appendChild(w);
+ var m=document.createElement("div");m.className="pg story-page";m.style.cssText="position:static;inset:auto;width:"+W+"px;height:auto;overflow:visible;animation:none";w.appendChild(m);
+ var lim=H-6,MIN=10;
+ function fits(g){m.innerHTML=g.map(segHTML).join("");return m.offsetHeight<=lim}
+ function pack(items,out){
+  var page=[];
+  function flush(){if(page.length){out.push({t:"x",segs:page});page=[]}}
+  items.forEach(function(it){
+   var T=String(it.text||"").replace(/\s+$/,"").split(/(\s+)/),n=T.length,a=0,first=true,alone=null;
+   function cand(x,y,h,e){return{head:h,text:T.slice(x,y).join("").replace(/\s+$/,""),end:e}}
+   while(true){
+    while(a<n&&/^\s*$/.test(T[a]))a++;
+    var h0=first?it.head:"";
+    if(a>=n){if(first){var sg=cand(0,0,h0,it.end);if(page.length&&!fits(page.concat([sg])))flush();it.pg=out.length;page.push(sg)}break}
+    var rest=cand(a,n,h0,it.end);
+    if(fits(page.concat([rest]))){if(first)it.pg=out.length;page.push(rest);break}
+    if(first&&page.length){if(alone===null)alone=fits([rest]);if(alone){flush();continue}}
+    var lo=1,hi=n-a-1,best=0;
+    while(lo<=hi){var mid=(lo+hi)>>1;if(fits(page.concat([cand(a,a+mid,h0,false)]))){best=mid;lo=mid+1}else hi=mid-1}
+    if(best<MIN&&page.length){flush();continue}
+    if(best<1)best=1;
+    if(best>=n-a-1&&best>4)best=Math.floor(best*.8);
+    if(first)it.pg=out.length;
+    page.push(cand(a,a+best,h0,false));a+=best;first=false;flush();
+   }
+  });
+  flush();
+ }
+ var out=[{t:"cover"}];
+ pack([{head:"ভূমিকা",text:S.preface,end:false}],out);
+ var toc=out.length;out.push({t:"toc"});
+ var items=S.stories.map(function(s){return{head:s.title,text:s.text,end:true}});
+ pack(items,out);
+ document.body.removeChild(w);
+ return{P:out,toc:toc,first:items.map(function(it){return it.pg})}
 }
-function go(n){var t=cur+n,L=pages().length;if(t<0||t>=L)return;dir=n>0?"l":"r";cur=t;render()}
+function coverHTML(n){
+ return'<div class="pg cover '+dir+'"><div class="ci"><h1>'+esc(S.title)+'</h1>'+(S.logo?'<img class="lg" src="'+S.logo+'" alt="">':"")+'<div class="au">'+esc(S.author)+'</div><div class="meta">'+(S.genre?"<div>"+esc(S.genre)+"</div>":"")+(S.written?"<div>রচনাকাল: "+esc(S.written)+"</div>":"")+(S.published?"<div>প্রকাশ: "+esc(S.published)+"</div>":"")+"<div>মোট পৃষ্ঠা: "+bn(n)+"</div></div>"+(S.about?'<p class="ab">'+esc(S.about)+"</p>":"")+'<div class="hint">← পরের পৃষ্ঠায় যেতে বামে স্ক্রল করুন</div><div class="ins">'+(IOS?'<p>iPhone-এ: নিচের শেয়ার বোতাম চেপে “Add to Home Screen” দিন</p>':'<button class="ib" id="inst">📲 অ্যাপ ইনস্টল করুন</button>')+((APKOK||/^https?:/.test(APK))&&!IOS?'<a class="ib g" href="'+APK+'" rel="noopener">⬇ অ্যাপ ডাউনলোড করুন (Android)</a>':"")+"</div></div></div>"
+}
+function render(again){
+ var G=getPG(),P=G.P;if(cur>=P.length)cur=P.length-1;if(cur<0)cur=0;var p=P[cur],h="";
+ if(p.t=="cover")h=coverHTML(P.length);
+ else if(p.t=="toc")h='<div class="pg toc '+dir+'"><h2>সূচিপত্র</h2>'+(S.stories.length?S.stories.map(function(s,i){return'<a data-g="'+G.first[i]+'"><b>'+bn(i+1)+".</b> "+esc(s.title)+"<span>"+bn(G.first[i]+1)+"</span>"+(s.summary?"<em>"+esc(s.summary)+"</em>":"")+"</a>"}).join(""):'<p style="text-align:center;color:var(--mute)">এখনও কোনো লেখা নেই</p>')+"</div>";
+ else h='<div class="pg story-page '+dir+'">'+p.segs.map(segHTML).join("")+"</div>";
+ document.getElementById("app").innerHTML='<div class="book" id="bk">'+(p.t=="cover"?"":'<div class="hd">'+(S.logo?'<img src="'+S.logo+'" alt="" style="height:20px;margin-right:6px">':"")+esc(S.title)+'<button id="gear" aria-label="সেটিংস">⚙</button></div><div class="ft">— '+bn(cur+1)+" —</div>")+["a","b","c","d"].map(function(c){return CO.replace("@",c)}).join("")+h+(p.t=="cover"?'<button id="gear" aria-label="সেটিংস" style="position:absolute;bottom:10px;right:10px;background:none;border:0;color:var(--mute);opacity:.6;font-size:18px;z-index:5">⚙</button>':"")+"</div>";
+ var gb=document.getElementById("gear");if(gb)gb.onclick=settings;
+ var ib=document.getElementById("inst");if(ib)ib.onclick=function(){if(PROMPT){PROMPT.prompt();PROMPT=null;ib.style.display="none"}else alert("ব্রাউজারের ওপরের ডানদিকের তিন-ডট মেনু (⋮) চাপুন, তারপর “Add to Home screen” বা “Install app” চাপুন")};
+ document.querySelectorAll("[data-g]").forEach(function(a){a.onclick=function(){go(+a.dataset.g-cur)}});
+ if(!again&&keyOf(dims())!=PGK)render(1)
+}
+function settings(){var o=document.createElement("div");o.className="set";var wa=String(S.whatsapp||WA||"").replace(/\D/g,"");o.innerHTML='<div class="sb"><h2>সেটিংস</h2>'+(wa?'<a class="ib" href="https://wa.me/'+wa+'" target="_blank" rel="noopener">💬 হোয়াটসঅ্যাপে যোগাযোগ করুন</a>':'<p style="color:var(--mute)">যোগাযোগের নম্বর এখনও দেওয়া হয়নি</p>')+'<button class="ib g" id="sx">বন্ধ করুন</button></div>';document.body.appendChild(o);document.getElementById("sx").onclick=function(){o.remove()};o.onclick=function(e){if(e.target==o)o.remove()}}
+function go(n){var t=cur+n,L=getPG().P.length;if(t<0||t>=L)return;dir=n>0?"l":"r";cur=t;render()}
+var rz=null;
+window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(keyOf(dims())!=PGK)render()},200)});
+try{if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",function(){VER++;render()})}catch(e){}
 var x0=null;
 document.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
-document.addEventListener("touchend",function(e){if(x0==null||document.querySelector(".adm"))return;var d=e.changedTouches[0].clientX-x0;x0=null;if(d<-50)go(1);else if(d>50)go(-1)});
+document.addEventListener("touchend",function(e){if(x0==null||document.querySelector(".set"))return;var d=e.changedTouches[0].clientX-x0;x0=null;if(d<-50)go(1);else if(d>50)go(-1)});
 document.addEventListener("keydown",function(e){if(document.querySelector(".adm"))return;if(e.key=="ArrowLeft")go(1);if(e.key=="ArrowRight")go(-1)});
 boot();
 </script>
