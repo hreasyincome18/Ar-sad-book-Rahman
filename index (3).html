@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#8a3b1f"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="description" content="অনলাইনে পড়ুন কবিতা ও গল্পের বই। বিনামূল্যে পড়ুন, ফোনে অ্যাপ হিসেবে ইনস্টল করুন।">
+<meta property="og:title" content="আমার বই"><meta property="og:description" content="অনলাইনে পড়ুন কবিতা ও গল্পের বই।"><meta property="og:image" content="icons/icon-512.png"><meta property="og:type" content="book">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <title>আমার বই</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -61,17 +64,18 @@ h2{font-size:24px;color:var(--acc);text-align:center;margin:0 0 18px}
 </head>
 <body>
 <div id="app"></div>
+<noscript><h1>বই পড়তে JavaScript চালু করুন</h1></noscript>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 var KEY="boi_app_v1";
 var D={title:"আমার কবিতার বই",author:"লেখকের নাম",written:"২০২৫",published:"প্রথম সংস্করণ, ২০২৬",genre:"কবিতা ও গদ্য",about:"এই বইয়ে আমার মনের কিছু কথা, কবিতা আর ছোট লেখা সাজানো আছে।",preface:"প্রিয় পাঠক,\n\nএই বইয়ের প্রতিটি লাইন লেখা হয়েছে হৃদয়ের টানে। পড়ে ভালো লাগলে আমার লেখা সার্থক।\n\n— লেখক",tagline:"← পাতা উল্টাতে বামে টানুন",color:"",stories:[{id:1,title:"প্রথম কবিতা",summary:"ভোরের আলো নিয়ে একটি ছোট কবিতা",text:"ভোরের আলো জানালা ছুঁয়ে\nডাকে আমায় ঘুম ভাঙিয়ে।\n\n(এখানে আপনার লেখা বসবে)"},{id:2,title:"দ্বিতীয় লেখা",summary:"একটি ছোট গল্প",text:"একদিন এক ছোট্ট গ্রামে...\n\n(এখানে আপনার গল্প বসবে)"}]};
-var S=D,ref=null,PROMPT=null,APKOK=false,APK="https://github.com/hreasyincome18/Ar-sad-book-Rahman/releases/download/v1/boi.apk",IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+var S=D,ref=null,PROMPT=null,APKOK=false,APK="https://github.com/hreasyincome18/Ar-sad-book-Rahman/releases/download/v1/bio.apk",IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();PROMPT=e;var b=document.getElementById("inst");if(b)b.style.display="inline-block"});
 window.addEventListener("appinstalled",function(){PROMPT=null;var b=document.getElementById("inst");if(b)b.style.display="none"});
 var firebaseConfig={apiKey:"AIzaSyCn85TTzKQEEDQ71JvXr04JSPZ-75VyWwU",authDomain:"ar-income-live.firebaseapp.com",databaseURL:"https://ar-income-live-default-rtdb.firebaseio.com",projectId:"ar-income-live",storageBucket:"ar-income-live.firebasestorage.app",messagingSenderId:"613213168136",appId:"1:613213168136:web:5da1e757f193094cfee7bd"};
 function applyColor(){document.documentElement.style.setProperty("--acc",S.color||"")}
-function load(j){try{var o=JSON.parse(j);if(o&&o.stories){S=o;VER++;applyColor();return true}}catch(e){}return false}
+function load(j){try{var o=JSON.parse(j);if(o&&o.stories){S=o;VER++;applyColor();try{document.title=S.title+" — "+S.author}catch(e){}return true}}catch(e){}return false}
 function save(){if(!ref){alert("সংরক্ষণ করা যায়নি");return}var j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}ref.set({json:j}).catch(function(){alert("সংরক্ষণ ব্যর্থ। অ্যাডমিন হিসেবে লগইন আছে কিনা দেখুন")})}
 function boot(){
  try{load(localStorage.getItem(KEY))}catch(e){}
